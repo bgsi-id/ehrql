@@ -21,7 +21,7 @@ virtualenv:
     set -euo pipefail
 
     # allow users to specify python version in .env
-    PYTHON_VERSION=${PYTHON_VERSION:-python3.13}
+    PYTHON_VERSION=${PYTHON_VERSION:-python3.14}
 
     # create venv and install latest pip that's compatible with pip-tools
     if [[ ! -d $VIRTUAL_ENV ]]; then
@@ -123,16 +123,31 @@ fix: devenv
 
 
 # Build the ehrQL docker image
-build-ehrql image_name="ehrql-dev" *args="":
+build-ehrql image_name="ehrql-dev" args="":
     #!/usr/bin/env bash
     set -euo pipefail
 
-    export BUILD_DATE=$(date -u +'%y-%m-%dT%H:%M:%SZ')
-    export GITREF=$(git rev-parse --short HEAD)
+    BUILD_DATE="$(date -u +'%y-%m-%dT%H:%M:%SZ')"
+    GITREF="$(git rev-parse --short HEAD)"
 
-    [[ -v CI ]] && echo "::group::Build ehrql Docker image (click to view)" || echo "Build ehrql Docker image"
-    DOCKER_BUILDKIT=1 docker build . --build-arg BUILD_DATE="$BUILD_DATE" --build-arg GITREF="$GITREF" --tag {{ image_name }} {{ args }}
-    [[ -v CI ]] && echo "::endgroup::" || echo ""
+    if [ -n "${CI:-}" ]; then
+      echo "::group::Build ehrql Docker image (click to view)"
+    else
+      echo "Build ehrql Docker image"
+    fi
+
+    # Build full docker command as ONE line so buildx definitely sees the context "."
+    CMD="docker buildx build --build-arg BUILD_DATE='${BUILD_DATE}' --build-arg GITREF='${GITREF}' --tag '{{image_name}}' --no-cache ."
+
+    echo "${CMD}"
+    eval "${CMD}"
+
+    if [ -n "${CI:-}" ]; then
+      echo "::endgroup::"
+    else
+      echo ""
+    fi
+# docker buildx build --build-arg BUILD_DATE='25-10-28T08:26:16Z' --build-arg GITREF='2f3a83e2' --tag 'ehrql-prod' .
 
 
 # Build a docker image tagged `ehrql:dev` that can be used in `project.yaml` for local testing
