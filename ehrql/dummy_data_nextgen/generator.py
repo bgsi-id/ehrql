@@ -49,7 +49,7 @@ class PopulationSubset:
     becomes possible.
     """
 
-    def __init__(self, generator: "DummyPatientGenerator", seed):
+    def __init__(self, generator: DummyPatientGenerator, seed):
         self.generator = generator
         self.random = Random(seed)
         self.__cache = {}
