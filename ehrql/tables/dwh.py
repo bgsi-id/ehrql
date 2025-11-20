@@ -88,7 +88,7 @@ class patients(PatientFrame):
 
 
 @table
-class CkgPatients(PatientFrame):
+class ckg_patients(PatientFrame):
     """
     Patients in CKG
 

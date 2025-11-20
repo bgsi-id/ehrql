@@ -18,3 +18,15 @@ health records research in the NHS, with a focus on public accountability and
 research quality.
 
 Read more at [OpenSAFELY.org](https://opensafely.org).
+
+# Testing
+
+```
+docker run --rm \
+  -v "$PWD/dataset_definition.py:/workspace/dataset_definition.py" \
+  -v "$PWD:/workspace" \
+  ehrql-dev:latest \
+  --backend dwh  --dsn "trino://admin:@host.docker.internal:8082/mysql/superset_dev" \
+  ehrql generate-dataset /workspace/dataset_definition.py \
+    --output /workspace/results.csv
+```

@@ -5,7 +5,7 @@ from ehrql.docs.render_includes.specs import render_specs
 def test_generate_docs():
     data = generate_docs()
 
-    expected = {"EMIS", "TPP"}
+    expected = {"EMIS", "TPP", "dwh"}
     output = {b["name"] for b in data["backends"]}
     assert expected <= output
 

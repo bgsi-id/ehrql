@@ -2236,9 +2236,7 @@ class Series[T]:
     ) -> BoolPatientSeries: ...
 
     @overload
-    def __get__(
-        self: Series[bool], instance: EventFrame, owner
-    ) -> BoolEventSeries: ...
+    def __get__(self: Series[bool], instance: EventFrame, owner) -> BoolEventSeries: ...
 
     @overload
     def __get__(
@@ -2246,9 +2244,7 @@ class Series[T]:
     ) -> StrPatientSeries: ...
 
     @overload
-    def __get__(
-        self: Series[str], instance: EventFrame, owner
-    ) -> StrEventSeries: ...
+    def __get__(self: Series[str], instance: EventFrame, owner) -> StrEventSeries: ...
 
     @overload
     def __get__(
